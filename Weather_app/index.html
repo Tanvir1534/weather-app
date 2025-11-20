@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather — PWA</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2196F3" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light">
+
+  <div class="app">
+
+    <header class="topbar">
+      <h1>Weather</h1>
+      <button id="refreshBtn" title="Refresh weather" class="icon-btn">⟳</button>
+    </header>
+
+    <!-- QUICK CITY BUTTONS (dynamic via JS) -->
+    <div class="quick-cities scrollable">
+      <!-- JS generates buttons here -->
+    </div>
+
+    <main>
+
+      <section class="search">
+        <input id="cityInput" placeholder="Enter city (e.g. Dhaka)..." list="cityList" />
+        <datalist id="cityList"></datalist>
+
+        <div class="search-actions">
+          <button id="searchBtn" class="main-btn">Search</button>
+          <button id="locBtn" class="main-btn">Use my location</button>
+        </div>
+      </section>
+
+      <section id="card" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h2 id="cityName">—</h2>
+            <p id="localTime" class="muted">—</p>
+          </div>
+          <div class="icon-large" id="weatherIcon">☀️</div>
+        </div>
+
+        <div class="card-body">
+          <div class="temp-block">
+            <div id="temperature" class="temp">--°C</div>
+            <div id="desc" class="desc">—</div>
+          </div>
+
+          <ul class="meta">
+            <li>Humidity: <span id="humidity">—</span>%</li>
+            <li>Wind: <span id="windSpeed">—</span> km/h</li>
+            <li>Pressure: <span id="pressure">—</span> hPa</li>
+          </ul>
+
+          <div class="hourly" id="hourly"></div>
+        </div>
+      </section>
+
+      <div id="loader" class="loader hidden">Loading…</div>
+      <div id="error" class="error hidden"></div>
+
+    </main>
+
+    <footer class="footer muted">
+      Built with Open-Meteo • Offline ready
+    </footer>
+
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

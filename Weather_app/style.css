@@ -1,0 +1,26 @@
+.quick-cities.scrollable {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.quick-cities.scrollable::-webkit-scrollbar {
+  display: none; /* hide scrollbar */
+}
+
+.city-btn {
+  flex: 0 0 auto;
+  background: #2196F3;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.city-btn:hover {
+  background: #1976d2;
+}
